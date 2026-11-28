@@ -1,0 +1,99 @@
+
+/* =====================================
+   AUTOMEDIC - ESTILOS GENERALES
+===================================== */
+
+:root {
+    --primary: #3F6BD9;
+    --primary-dark: #29458E;
+    --secondary: #4025A5;
+    --white: #FFFFFF;
+    --background: #F4F6FA;
+    --text: #212529;
+    --success: #22C55E;
+    --danger: #DC3545;
+    --border-radius: 5px;
+}
+
+/* Configuración general */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background-color: var(--background);
+    color: var(--text);
+}
+
+/* Fondo de pantallas de autenticación */
+
+.auth-background {
+    min-height: 100vh;
+    background: linear-gradient(
+        180deg,
+        var(--primary),
+        var(--primary-dark)
+    );
+}
+
+/* Botones */
+
+.btn-primary {
+    --bs-btn-bg: var(--secondary);
+    --bs-btn-border-color: var(--secondary);
+    --bs-btn-hover-bg: #321D85;
+    --bs-btn-hover-border-color: #321D85;
+    --bs-btn-active-bg: #29176D;
+    --bs-btn-active-border-color: #29176D;
+
+    border-radius: var(--border-radius);
+    padding: 10px 24px;
+    font-weight: 500;
+}
+
+.btn {
+    border-radius: var(--border-radius);
+}
+
+/* Formularios */
+
+.form-control,
+.form-select {
+    border-radius: var(--border-radius);
+    min-height: 44px;
+}
+
+.form-label {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Tarjetas */
+
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
+}
+
+/* Enlaces */
+
+a {
+    text-decoration: none;
+}
+
+/* Diseño adaptable */
+
+@media (max-width: 576px) {
+    h1 {
+        font-size: 28px;
+    }
+
+    .container {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+}
