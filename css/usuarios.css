@@ -742,3 +742,145 @@
 
 }
 
+/* =====================================
+   AUTOMEDIC - RECUPERACIÓN DE CONTRASEÑA
+===================================== */
+
+.recuperacion-panel {
+    max-width: 420px;
+}
+
+/* Icono de recuperación */
+
+.avatar-recuperacion {
+    width: 100px;
+    height: 100px;
+    margin: 25px auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #E0EAFF;
+    color: var(--primary-dark);
+
+    border-radius: 50%;
+    border: 3px solid white;
+}
+
+.avatar-recuperacion i {
+    font-size: 48px;
+}
+
+/* Mensaje de envío de código */
+
+.mensaje-recuperacion {
+    text-align: center;
+    color: #E0EAFF;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.mensaje-recuperacion i {
+    display: block;
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+/* Código de demostración */
+
+.codigo-demo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+
+    background-color: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+
+    padding: 18px;
+    margin-bottom: 25px;
+
+    text-align: center;
+}
+
+.codigo-demo strong {
+    font-size: 30px;
+    letter-spacing: 6px;
+    color: white;
+}
+
+.codigo-demo small {
+    font-size: 12px;
+    color: #E0EAFF;
+}
+
+/* Campo de código */
+
+.auth-panel .input-codigo {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 8px;
+    min-height: 58px;
+}
+
+/* Verificación exitosa */
+
+.verificacion-exitosa {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    background-color: #DCFCE7;
+    color: #166534;
+
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 25px;
+
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.verificacion-exitosa i {
+    font-size: 18px;
+}
+
+/* Confirmación de cambio de contraseña */
+
+.password-success-icon {
+    font-size: 65px;
+    color: #86EFAC;
+    margin: 20px auto;
+}
+
+/* =====================================
+   RECUPERACIÓN - DISEÑO RESPONSIVE
+===================================== */
+
+@media (max-width: 576px) {
+
+    .avatar-recuperacion {
+        width: 85px;
+        height: 85px;
+    }
+
+    .avatar-recuperacion i {
+        font-size: 38px;
+    }
+
+    .codigo-demo strong {
+        font-size: 26px;
+    }
+
+    .auth-panel .input-codigo {
+        font-size: 20px;
+        letter-spacing: 6px;
+    }
+
+}
+
