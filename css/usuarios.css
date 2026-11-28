@@ -1,0 +1,886 @@
+
+/* =====================================
+   AUTOMEDIC - MÓDULO DE USUARIOS
+===================================== */
+
+/* Contenedor principal */
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 24px;
+}
+
+/* Panel de autenticación */
+
+.auth-panel {
+    width: 100%;
+    max-width: 380px;
+    color: var(--white);
+}
+
+/* Encabezado */
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 36px;
+}
+
+.auth-logo {
+    font-size: 42px;
+    font-weight: 600;
+    letter-spacing: -1px;
+    margin-bottom: 12px;
+}
+
+.auth-header p {
+    font-size: 14px;
+    color: #E0EAFF;
+}
+
+/* Campos del formulario */
+
+.auth-panel .form-label {
+    color: var(--white);
+    margin-bottom: 8px;
+}
+
+.auth-panel .form-control,
+.auth-panel .form-select {
+    min-height: 48px;
+    font-size: 14px;
+    border: 1px solid transparent;
+    background-color: var(--white);
+}
+
+.auth-panel .form-control:focus,
+.auth-panel .form-select:focus {
+    border-color: #9DC8FF;
+    box-shadow: 0 0 0 3px rgba(157, 200, 255, 0.25);
+}
+
+/* Botón mostrar contraseña */
+
+.btn-password {
+    background-color: var(--white);
+    border: 1px solid var(--white);
+    color: #64748B;
+}
+
+.btn-password:hover {
+    background-color: #F4F6FA;
+    color: var(--primary-dark);
+}
+
+/* Botón principal */
+
+.auth-panel .btn-primary {
+    min-height: 48px;
+    font-size: 15px;
+    font-weight: 600;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Enlaces secundarios */
+
+.auth-links {
+    margin-top: 28px;
+    text-align: center;
+    font-size: 13px;
+}
+
+.auth-links a {
+    color: var(--white);
+    font-weight: 500;
+    transition: opacity 0.2s ease;
+}
+
+.auth-links a:hover {
+    text-decoration: underline;
+    opacity: 0.85;
+}
+
+.auth-links p {
+    margin-top: 18px;
+    color: #E0EAFF;
+}
+
+/* Pie de página */
+
+.auth-footer {
+    text-align: center;
+    color: #D1DEFA;
+    font-size: 11px;
+    margin-top: 40px;
+}
+
+/* =====================================
+   REGISTRO DE USUARIOS
+===================================== */
+
+.registro-panel {
+    max-width: 420px;
+}
+
+.registro-panel .auth-header {
+    margin-bottom: 28px;
+}
+
+.avatar-registro {
+    width: 85px;
+    height: 85px;
+    margin: 20px auto;
+    border-radius: 50%;
+    background-color: #E0EAFF;
+    color: var(--primary-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid white;
+}
+
+.avatar-registro i {
+    font-size: 48px;
+}
+
+.registro-panel input[readonly] {
+    background-color: #E9ECEF;
+}
+
+/* =====================================
+   PERFIL DE USUARIO
+===================================== */
+
+.perfil-panel {
+    text-align: center;
+    max-width: 420px;
+}
+
+.avatar-perfil {
+    width: 140px;
+    height: 140px;
+    margin: 30px auto;
+    border-radius: 50%;
+    background-color: #E0EAFF;
+    color: var(--primary-dark);
+    border: 4px solid white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.avatar-perfil i {
+    font-size: 85px;
+}
+
+.nombre-perfil {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.estado-usuario {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.indicador-activo {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: var(--success);
+}
+
+.perfil-mensaje {
+    color: #E0EAFF;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+/* =====================================
+   DISEÑO RESPONSIVE - DISPOSITIVOS MÓVILES
+===================================== */
+
+@media (max-width: 576px) {
+
+    .auth-logo {
+        font-size: 36px;
+    }
+
+    .auth-container {
+        padding: 24px;
+    }
+
+    .auth-header {
+        margin-bottom: 28px;
+    }
+
+    .avatar-perfil {
+        width: 120px;
+        height: 120px;
+    }
+
+    .avatar-perfil i {
+        font-size: 65px;
+    }
+
+    .nombre-perfil {
+        font-size: 20px;
+    }
+
+}
+
+/* =====================================
+   AUTOMEDIC - DASHBOARD PRINCIPAL
+===================================== */
+
+.dashboard-body {
+    min-height: 100vh;
+    background-color: var(--background);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Barra de navegación */
+
+.dashboard-navbar {
+    background-color: var(--primary);
+    padding: 16px 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.dashboard-navbar .navbar-brand {
+    font-size: 23px;
+    font-weight: 600;
+}
+
+.dashboard-navbar .btn {
+    font-size: 13px;
+}
+
+/* Contenedor principal */
+
+.dashboard-container {
+    max-width: 1100px;
+    padding-top: 36px;
+    padding-bottom: 60px;
+    flex: 1;
+}
+
+/* Tarjeta de bienvenida */
+
+.dashboard-welcome {
+    background: linear-gradient(
+        120deg,
+        var(--primary),
+        var(--primary-dark)
+    );
+
+    border-radius: 16px;
+    padding: 32px;
+    color: var(--white);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    box-shadow: 0 6px 18px rgba(41, 69, 142, 0.18);
+}
+
+.welcome-content {
+    min-width: 0;
+}
+
+.welcome-label {
+    font-size: 14px;
+    color: #E0EAFF;
+    margin-bottom: 8px;
+}
+
+.dashboard-welcome h1 {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.welcome-description {
+    font-size: 14px;
+    color: #E0EAFF;
+    margin-bottom: 20px;
+}
+
+/* Avatar */
+
+.dashboard-avatar {
+    width: 95px;
+    height: 95px;
+    border-radius: 50%;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: rgba(255, 255, 255, 0.18);
+    border: 2px solid rgba(255, 255, 255, 0.45);
+}
+
+.dashboard-avatar i {
+    font-size: 50px;
+}
+
+/* Estado del usuario */
+
+.dashboard-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+}
+
+/* Sección de servicios */
+
+.services-section {
+    margin-top: 40px;
+}
+
+.services-title {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.services-description {
+    font-size: 14px;
+    color: #64748B;
+    margin-bottom: 26px;
+}
+
+/* Tarjetas de servicios */
+
+.service-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    height: 100%;
+    min-height: 210px;
+
+    padding: 24px 18px;
+
+    background-color: var(--white);
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+
+    text-align: center;
+    text-decoration: none;
+    color: var(--text);
+
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+    box-shadow: 0 8px 20px rgba(63, 107, 217, 0.15);
+    color: var(--text);
+}
+
+.service-card:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
+}
+
+/* Iconos */
+
+.service-icon {
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #EDF2FF;
+    color: var(--primary);
+    border-radius: 14px;
+
+    margin-bottom: 18px;
+}
+
+.service-icon i {
+    font-size: 32px;
+}
+
+/* Texto de las tarjetas */
+
+.service-card h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.service-card p {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #64748B;
+    margin-bottom: 0;
+}
+
+/* Botón flotante de soporte */
+
+.support-button {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #25D366;
+    color: white;
+    border: none;
+
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.20);
+    z-index: 1000;
+
+    transition: transform 0.2s ease;
+}
+
+.support-button i {
+    font-size: 28px;
+}
+
+.support-button:hover {
+    transform: scale(1.08);
+    background-color: #1EBE5D;
+}
+
+/* Pie de página */
+
+.dashboard-footer {
+    text-align: center;
+    color: #64748B;
+    font-size: 12px;
+    padding: 24px 20px 80px;
+    border-top: 1px solid #E2E8F0;
+}
+
+.dashboard-footer p {
+    margin-bottom: 6px;
+}
+
+/* =====================================
+   DASHBOARD - DISEÑO RESPONSIVE
+===================================== */
+
+@media (max-width: 576px) {
+
+    .dashboard-navbar .navbar-brand {
+        font-size: 18px;
+    }
+
+    .dashboard-navbar .btn {
+        font-size: 11px;
+    }
+
+    .dashboard-container {
+        padding-top: 24px;
+    }
+
+    .dashboard-welcome {
+        padding: 22px 18px;
+    }
+
+    .dashboard-welcome h1 {
+        font-size: 20px;
+    }
+
+    .dashboard-avatar {
+        width: 60px;
+        height: 60px;
+    }
+
+    .dashboard-avatar i {
+        font-size: 32px;
+    }
+
+    .services-title {
+        font-size: 21px;
+    }
+
+    .service-card {
+        min-height: 190px;
+        padding: 16px 10px;
+    }
+
+    .service-card h3 {
+        font-size: 13px;
+        overflow-wrap: anywhere;
+    }
+
+    .service-card p {
+        font-size: 11px;
+    }
+
+    .service-icon {
+        width: 50px;
+        height: 50px;
+    }
+
+    .service-icon i {
+        font-size: 25px;
+    }
+
+    .support-button {
+        width: 50px;
+        height: 50px;
+        bottom: 18px;
+        right: 18px;
+    }
+
+}
+
+
+/* =====================================
+   AUTOMEDIC - AUTORIZACIONES MÉDICAS
+===================================== */
+
+.autorizaciones-page {
+    min-height: 100vh;
+
+    background: linear-gradient(
+        180deg,
+        var(--primary),
+        var(--primary-dark)
+    );
+}
+
+/* Encabezado */
+
+.autorizaciones-header {
+    color: var(--white);
+    margin-bottom: 35px;
+}
+
+.autorizaciones-header h1 {
+    font-size: 30px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.autorizaciones-header p {
+    font-size: 14px;
+    color: #E0EAFF;
+}
+
+/* Tarjetas de especialidades */
+
+.especialidad-card {
+    width: 100%;
+    min-height: 180px;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px 16px;
+
+    background-color: var(--white);
+    border: 2px solid transparent;
+    border-radius: 14px;
+
+    color: var(--primary-dark);
+    text-align: center;
+    cursor: pointer;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.especialidad-card:hover {
+    transform: translateY(-5px);
+
+    border-color: #9DC8FF;
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.20);
+}
+
+.especialidad-card:focus-visible {
+    outline: 3px solid #FFFFFF;
+    outline-offset: 4px;
+}
+
+.especialidad-card i {
+    font-size: 48px;
+    margin-bottom: 18px;
+}
+
+.especialidad-card h2 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Especialidad seleccionada */
+
+.especialidad-card.seleccionada {
+    border-color: var(--secondary);
+    background-color: #EDF2FF;
+}
+
+/* Resultados de autorizaciones */
+
+.resultados-autorizaciones {
+    margin-top: 40px;
+    border-radius: 14px;
+}
+
+.resultados-autorizaciones .card-body {
+    padding: 28px;
+}
+
+.resultados-autorizaciones thead th {
+    background-color: #EDF2FF;
+    color: var(--primary-dark);
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.resultados-autorizaciones tbody td {
+    font-size: 13px;
+    padding: 15px 10px;
+}
+
+/* Ventana informativa */
+
+.autorizaciones-page .modal-content {
+    border: none;
+    border-radius: 12px;
+}
+
+.autorizaciones-page .modal-title {
+    color: var(--primary-dark);
+    font-weight: 600;
+}
+
+.autorizaciones-page .modal-body {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Pie de página */
+
+.autorizaciones-footer {
+    text-align: center;
+    color: #E0EAFF;
+    font-size: 12px;
+    padding: 24px;
+}
+
+/* =====================================
+   AUTORIZACIONES - DISEÑO RESPONSIVE
+===================================== */
+
+@media (max-width: 576px) {
+
+    .autorizaciones-header h1 {
+        font-size: 23px;
+    }
+
+    .autorizaciones-header p {
+        font-size: 13px;
+    }
+
+    .especialidad-card {
+        min-height: 145px;
+        padding: 18px 10px;
+    }
+
+    .especialidad-card i {
+        font-size: 36px;
+        margin-bottom: 12px;
+    }
+
+    .especialidad-card h2 {
+        font-size: 13px;
+    }
+
+    .resultados-autorizaciones .card-body {
+        padding: 16px;
+    }
+
+}
+
+/* =====================================
+   AUTOMEDIC - RECUPERACIÓN DE CONTRASEÑA
+===================================== */
+
+.recuperacion-panel {
+    max-width: 420px;
+}
+
+/* Icono de recuperación */
+
+.avatar-recuperacion {
+    width: 100px;
+    height: 100px;
+    margin: 25px auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #E0EAFF;
+    color: var(--primary-dark);
+
+    border-radius: 50%;
+    border: 3px solid white;
+}
+
+.avatar-recuperacion i {
+    font-size: 48px;
+}
+
+/* Mensaje de envío de código */
+
+.mensaje-recuperacion {
+    text-align: center;
+    color: #E0EAFF;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.mensaje-recuperacion i {
+    display: block;
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+/* Código de demostración */
+
+.codigo-demo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+
+    background-color: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+
+    padding: 18px;
+    margin-bottom: 25px;
+
+    text-align: center;
+}
+
+.codigo-demo strong {
+    font-size: 30px;
+    letter-spacing: 6px;
+    color: white;
+}
+
+.codigo-demo small {
+    font-size: 12px;
+    color: #E0EAFF;
+}
+
+/* Campo de código */
+
+.auth-panel .input-codigo {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 8px;
+    min-height: 58px;
+}
+
+/* Verificación exitosa */
+
+.verificacion-exitosa {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    background-color: #DCFCE7;
+    color: #166534;
+
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 25px;
+
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.verificacion-exitosa i {
+    font-size: 18px;
+}
+
+/* Confirmación de cambio de contraseña */
+
+.password-success-icon {
+    font-size: 65px;
+    color: #86EFAC;
+    margin: 20px auto;
+}
+
+/* =====================================
+   RECUPERACIÓN - DISEÑO RESPONSIVE
+===================================== */
+
+@media (max-width: 576px) {
+
+    .avatar-recuperacion {
+        width: 85px;
+        height: 85px;
+    }
+
+    .avatar-recuperacion i {
+        font-size: 38px;
+    }
+
+    .codigo-demo strong {
+        font-size: 26px;
+    }
+
+    .auth-panel .input-codigo {
+        font-size: 20px;
+        letter-spacing: 6px;
+    }
+
+}
+

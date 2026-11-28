@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AutoMedic | Panel principal</title>
+
+    <!-- Tipografía Inter -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Bootstrap -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+
+    <!-- Estilos propios -->
+
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/usuarios.css">
+
+</head>
+
+<body class="dashboard-body">
+
+    <!-- BARRA DE NAVEGACIÓN -->
+
+    <nav class="navbar navbar-dark dashboard-navbar">
+
+        <div class="container">
+
+            <a class="navbar-brand" href="dashboard.html">
+
+                <i class="bi bi-heart-pulse-fill me-2"></i>
+
+                AutoMedic
+
+            </a>
+
+            <button type="button"
+                    class="btn btn-outline-light"
+                    id="cerrarSesion">
+
+                <i class="bi bi-box-arrow-right me-1"></i>
+
+                Cerrar sesión
+
+            </button>
+
+        </div>
+
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL -->
+
+    <main class="container dashboard-container">
+
+        <!-- BIENVENIDA -->
+
+        <section class="dashboard-welcome">
+
+            <div class="welcome-content">
+
+                <p class="welcome-label">
+                    Bienvenido a AutoMedic
+                </p>
+
+                <h1 id="nombreUsuario"></h1>
+
+                <p class="welcome-description">
+                    Gestiona tu salud desde un solo lugar.
+                </p>
+
+                <div class="dashboard-status">
+
+                    <span class="indicador-activo"></span>
+
+                    Cuenta activa
+
+                </div>
+
+            </div>
+
+            <div class="dashboard-avatar">
+
+                <i class="bi bi-person-fill"></i>
+
+            </div>
+
+        </section>
+
+        <!-- ENCABEZADO DE SERVICIOS -->
+
+        <section class="services-section">
+
+            <h2 class="services-title">
+                Nuestros servicios
+            </h2>
+
+            <p class="services-description">
+                Selecciona el servicio que necesitas gestionar.
+            </p>
+
+            <div class="row g-4">
+
+                <!-- ÓRDENES MÉDICAS -->
+
+                <div class="col-6 col-md-4">
+
+                    <a href="ordenes.html"
+                       class="service-card">
+
+                        <div class="service-icon">
+
+                            <i class="bi bi-file-earmark-medical"></i>
+
+                        </div>
+
+                        <h3>Órdenes médicas</h3>
+
+                        <p>
+                            Registra tus fórmulas médicas.
+                        </p>
+
+                    </a>
+
+                </div>
+
+                <!-- AUTORIZACIONES -->
+
+                <div class="col-6 col-md-4">
+
+                    <a href="autorizaciones.html"
+                       class="service-card">
+
+                        <div class="service-icon">
+
+                            <i class="bi bi-clipboard-check"></i>
+
+                        </div>
+
+                        <h3>Autorizaciones</h3>
+
+                        <p>
+                            Consulta el estado de tus solicitudes.
+                        </p>
+
+                    </a>
+
+                </div>
+
+                <!-- PROGRAMAR ENTREGA -->
+
+                <div class="col-6 col-md-4">
+
+                    <a href="entregas.html"
+                       class="service-card">
+
+                        <div class="service-icon">
+
+                            <i class="bi bi-truck"></i>
+
+                        </div>
+
+                        <h3>Programar entrega</h3>
+
+                        <p>
+                            Recibe tus medicamentos a domicilio.
+                        </p>
+
+                    </a>
+
+                </div>
+
+                <!-- AUTORIZACIONES RECHAZADAS -->
+
+                <div class="col-6 col-md-4">
+
+                    <a href="rechazadas.html"
+                       class="service-card">
+
+                        <div class="service-icon">
+
+                            <i class="bi bi-file-earmark-x"></i>
+
+                        </div>
+
+                        <h3>Autorizaciones rechazadas</h3>
+
+                        <p>
+                            Consulta los motivos del rechazo.
+                        </p>
+
+                    </a>
+
+                </div>
+
+                <!-- RADICAR PQR -->
+
+                <div class="col-6 col-md-4">
+
+                    <a href="pqr.html"
+                       class="service-card">
+
+                        <div class="service-icon">
+
+                            <i class="bi bi-chat-left-text"></i>
+
+                        </div>
+
+                        <h3>Radicar PQR</h3>
+
+                        <p>
+                            Envía tus peticiones, quejas y reclamos.
+                        </p>
+
+                    </a>
+
+                </div>
+
+                <!-- INFORMACIÓN DEL PROYECTO -->
+
+                <div class="col-6 col-md-4">
+
+                    <a href="acerca-de.html"
+                       class="service-card">
+
+                        <div class="service-icon">
+
+                            <i class="bi bi-info-circle"></i>
+
+                        </div>
+
+                        <h3>Acerca de AutoMedic</h3>
+
+                        <p>
+                            Conoce nuestro proyecto.
+                        </p>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- BOTÓN FLOTANTE DE SOPORTE -->
+
+    <button type="button"
+            class="support-button"
+            data-bs-toggle="modal"
+            data-bs-target="#modalSoporte"
+            aria-label="Soporte AutoMedic"
+            title="Soporte AutoMedic">
+
+        <i class="bi bi-whatsapp"></i>
+
+    </button>
+
+    <!-- MODAL DE SOPORTE -->
+
+    <div class="modal fade"
+         id="modalSoporte"
+         tabindex="-1"
+         aria-labelledby="tituloSoporte"
+         aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title"
+                        id="tituloSoporte">
+
+                        Soporte AutoMedic
+
+                    </h5>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Cerrar">
+                    </button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <p>
+                        Bienvenido al canal de soporte de AutoMedic.
+                    </p>
+
+                    <p>
+                        Esta funcionalidad es una demostración
+                        del proyecto académico.
+                    </p>
+
+                    <p>
+                        Puedes utilizar el módulo de PQR para
+                        simular una solicitud de ayuda.
+                    </p>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                            class="btn btn-secondary"
+                            data-bs-dismiss="modal">
+
+                        Cerrar
+
+                    </button>
+
+                    <a href="pqr.html"
+                       class="btn btn-primary">
+
+                        Radicar PQR
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- PIE DE PÁGINA -->
+
+    <footer class="dashboard-footer">
+
+        <p>AutoMedic | Proyecto académico</p>
+
+        <p>Corporación Universitaria Iberoamericana</p>
+
+        <small>
+            Prototipo demostrativo. No presta servicios médicos reales.
+        </small>
+
+    </footer>
+
+    <!-- Bootstrap JavaScript -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JavaScript propio -->
+
+    <script src="../js/storage.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/usuarios.js"></script>
+
+</body>
+
+</html>
