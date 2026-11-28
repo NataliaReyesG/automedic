@@ -562,3 +562,183 @@
     }
 
 }
+
+
+/* =====================================
+   AUTOMEDIC - AUTORIZACIONES MÉDICAS
+===================================== */
+
+.autorizaciones-page {
+    min-height: 100vh;
+
+    background: linear-gradient(
+        180deg,
+        var(--primary),
+        var(--primary-dark)
+    );
+}
+
+/* Encabezado */
+
+.autorizaciones-header {
+    color: var(--white);
+    margin-bottom: 35px;
+}
+
+.autorizaciones-header h1 {
+    font-size: 30px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.autorizaciones-header p {
+    font-size: 14px;
+    color: #E0EAFF;
+}
+
+/* Tarjetas de especialidades */
+
+.especialidad-card {
+    width: 100%;
+    min-height: 180px;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px 16px;
+
+    background-color: var(--white);
+    border: 2px solid transparent;
+    border-radius: 14px;
+
+    color: var(--primary-dark);
+    text-align: center;
+    cursor: pointer;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.especialidad-card:hover {
+    transform: translateY(-5px);
+
+    border-color: #9DC8FF;
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.20);
+}
+
+.especialidad-card:focus-visible {
+    outline: 3px solid #FFFFFF;
+    outline-offset: 4px;
+}
+
+.especialidad-card i {
+    font-size: 48px;
+    margin-bottom: 18px;
+}
+
+.especialidad-card h2 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Especialidad seleccionada */
+
+.especialidad-card.seleccionada {
+    border-color: var(--secondary);
+    background-color: #EDF2FF;
+}
+
+/* Resultados de autorizaciones */
+
+.resultados-autorizaciones {
+    margin-top: 40px;
+    border-radius: 14px;
+}
+
+.resultados-autorizaciones .card-body {
+    padding: 28px;
+}
+
+.resultados-autorizaciones thead th {
+    background-color: #EDF2FF;
+    color: var(--primary-dark);
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.resultados-autorizaciones tbody td {
+    font-size: 13px;
+    padding: 15px 10px;
+}
+
+/* Ventana informativa */
+
+.autorizaciones-page .modal-content {
+    border: none;
+    border-radius: 12px;
+}
+
+.autorizaciones-page .modal-title {
+    color: var(--primary-dark);
+    font-weight: 600;
+}
+
+.autorizaciones-page .modal-body {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Pie de página */
+
+.autorizaciones-footer {
+    text-align: center;
+    color: #E0EAFF;
+    font-size: 12px;
+    padding: 24px;
+}
+
+/* =====================================
+   AUTORIZACIONES - DISEÑO RESPONSIVE
+===================================== */
+
+@media (max-width: 576px) {
+
+    .autorizaciones-header h1 {
+        font-size: 23px;
+    }
+
+    .autorizaciones-header p {
+        font-size: 13px;
+    }
+
+    .especialidad-card {
+        min-height: 145px;
+        padding: 18px 10px;
+    }
+
+    .especialidad-card i {
+        font-size: 36px;
+        margin-bottom: 12px;
+    }
+
+    .especialidad-card h2 {
+        font-size: 13px;
+    }
+
+    .resultados-autorizaciones .card-body {
+        padding: 16px;
+    }
+
+}
+
