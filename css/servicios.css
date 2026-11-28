@@ -1,0 +1,388 @@
+/* =====================================
+   AUTOMEDIC - ESTILOS DEL MÓDULO DE SERVICIOS
+   Órdenes para medicamentos (clases con prefijo ord-)
+   Los colores son aproximados al prototipo de Figma.
+   ===================================== */
+
+:root {
+    --ord-azul: #4272e8;
+    --ord-azul-oscuro: #2c4aa5;
+    --ord-marino: #233868;
+    --ord-cian: #5cc8ff;
+    --ord-violeta: #4a2dc7;
+    --ord-texto: #1b2540;
+}
+
+.ord-body {
+    margin: 0;
+    background: #dfe5f3;
+    color: var(--ord-texto);
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.ord-app {
+    display: flex;
+    flex-direction: column;
+    max-width: 430px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background: #ffffff;
+    box-shadow: 0 0 30px rgba(20, 35, 90, 0.18);
+}
+
+.ord-app [hidden],
+.ord-modal[hidden] {
+    display: none !important;
+}
+
+/* Cabecera */
+
+.ord-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 36px 20px 16px;
+    background: var(--ord-azul);
+    color: #ffffff;
+}
+
+.ord-app[data-vista="especialidades"] .ord-cabecera {
+    background: #ffffff;
+    color: #111111;
+}
+
+.ord-volver {
+    margin-left: -8px;
+    padding: 4px 8px;
+    border: none;
+    background: none;
+    color: inherit;
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.ord-marca {
+    font-size: 1.15rem;
+    font-weight: 500;
+}
+
+/* Banda con el nombre de la especialidad */
+
+.ord-banda {
+    padding: 14px 16px;
+    background: var(--ord-marino);
+    color: #ffffff;
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+/* Contenido */
+
+.ord-contenido {
+    flex: 1;
+    padding: 24px 24px 32px;
+}
+
+.ord-app[data-vista="especialidades"] .ord-contenido {
+    background: linear-gradient(180deg, var(--ord-azul) 0%, var(--ord-azul-oscuro) 100%);
+    color: #ffffff;
+}
+
+.ord-titulo {
+    margin: 4px 0 28px;
+    font-size: 1.2rem;
+    font-weight: 800;
+}
+
+.ord-titulo span {
+    color: var(--ord-cian);
+}
+
+.ord-subtitulo {
+    margin: 0 0 14px;
+    color: var(--ord-cian);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.ord-instruccion {
+    margin: 4px 0 16px;
+    font-size: 0.85rem;
+}
+
+/* Especialidades */
+
+.ord-rejilla {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+.ord-tarjeta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 104px;
+    padding: 12px 8px;
+    border: none;
+    border-radius: 10px;
+    background: #ffffff;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+    color: #222222;
+    font-family: inherit;
+    font-size: 0.75rem;
+    cursor: pointer;
+}
+
+.ord-tarjeta:hover {
+    transform: translateY(-1px);
+}
+
+.ord-tarjeta:focus-visible,
+.ord-medicamento:focus-visible,
+.ord-volver:focus-visible {
+    outline: 3px solid #1d6cff;
+    outline-offset: 2px;
+}
+
+/* Icono provisional (cruz médica). Se puede reemplazar por los íconos de Figma. */
+.ord-icono {
+    position: relative;
+    width: 38px;
+    height: 38px;
+    border: 2px solid #223055;
+    border-radius: 50%;
+}
+
+.ord-icono::before,
+.ord-icono::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border-radius: 2px;
+    background: #223055;
+    transform: translate(-50%, -50%);
+}
+
+.ord-icono::before {
+    width: 16px;
+    height: 3px;
+}
+
+.ord-icono::after {
+    width: 3px;
+    height: 16px;
+}
+
+/* Medicamentos */
+
+.ord-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ord-medicamento {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #e3e7f0;
+    border-radius: 8px;
+    background: #ffffff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    color: #222222;
+    font-family: inherit;
+    font-size: 0.8rem;
+    text-align: center;
+    cursor: pointer;
+}
+
+.ord-medicamento:hover {
+    border-color: var(--ord-azul);
+}
+
+/* Fórmula médica (archivo ficticio) */
+
+.ord-formula {
+    color: #111111;
+    font-size: 0.68rem;
+    line-height: 1.5;
+}
+
+.ord-formula p {
+    margin: 0 0 4px;
+}
+
+.ord-formula-corto {
+    font-size: 0.58rem;
+}
+
+.ord-formula-centro {
+    margin: 10px 0 8px;
+    text-align: center;
+}
+
+.ord-formula-titulo {
+    margin: 10px 0 12px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-align: center;
+}
+
+.ord-formula-fila {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.ord-codigo {
+    display: inline-block;
+    width: 72px;
+    height: 12px;
+    vertical-align: middle;
+    background: repeating-linear-gradient(
+        90deg,
+        #111111 0 2px,
+        #ffffff 2px 3px,
+        #111111 3px 4px,
+        #ffffff 4px 6px,
+        #111111 6px 7px,
+        #ffffff 7px 9px
+    );
+}
+
+.ord-formula-tabla {
+    width: 100%;
+    margin-top: 12px;
+    border-collapse: collapse;
+}
+
+.ord-formula-tabla th,
+.ord-formula-tabla td {
+    padding: 6px 4px;
+    text-align: left;
+    vertical-align: top;
+}
+
+.ord-formula-tabla thead th {
+    border-bottom: 1px solid #111111;
+}
+
+.ord-formula-tabla tbody td {
+    border-bottom: 1px solid #111111;
+}
+
+.ord-firma {
+    width: 150px;
+    margin-top: 40px;
+    padding-top: 4px;
+    border-top: 1px solid #111111;
+    font-size: 0.6rem;
+}
+
+/* Botones */
+
+.ord-boton {
+    display: block;
+    margin: 32px auto 0;
+    padding: 10px 30px;
+    border: none;
+    border-radius: 8px;
+    background: var(--ord-violeta);
+    box-shadow: 0 3px 6px rgba(40, 20, 120, 0.4);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.8rem;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.ord-boton:hover,
+.ord-boton-mini:hover {
+    background: #3a21a3;
+}
+
+.ord-boton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Sin sesión */
+
+.ord-sin-sesion {
+    padding: 24px 0;
+    text-align: center;
+}
+
+.ord-sin-sesion p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+/* Ventana de información */
+
+.ord-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.ord-ventana {
+    width: min(340px, 100%);
+    border-radius: 4px;
+    background: #ffffff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+}
+
+.ord-ventana-titulo {
+    padding: 6px 12px;
+    background: #e9e9ec;
+    font-size: 0.72rem;
+}
+
+.ord-ventana-texto {
+    margin: 0;
+    padding: 14px 14px 8px;
+    font-size: 0.76rem;
+    line-height: 1.5;
+    white-space: pre-line;
+}
+
+.ord-ventana-acciones {
+    padding: 4px 14px 12px;
+    text-align: right;
+}
+
+.ord-boton-mini {
+    padding: 5px 14px;
+    border: none;
+    border-radius: 4px;
+    background: var(--ord-violeta);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.72rem;
+    cursor: pointer;
+}
+
+/* Pie */
+
+.ord-pie {
+    height: 56px;
+    background: linear-gradient(180deg, #2f4fa8 0%, #28458f 100%);
+}

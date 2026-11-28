@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Órdenes para medicamentos | AutoMedic</title>
+
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/servicios.css">
+</head>
+<body class="ord-body">
+
+    <div id="ordApp" class="ord-app" data-vista="especialidades">
+
+        <header class="ord-cabecera">
+            <button type="button" id="ordVolver" class="ord-volver" aria-label="Volver">&larr;</button>
+            <span class="ord-marca">AutoMedic</span>
+        </header>
+
+        <!-- Banda con el nombre de la especialidad (vistas 2 y 3) -->
+        <div id="ordBanda" class="ord-banda" hidden></div>
+
+        <main class="ord-contenido">
+
+            <!-- Aviso cuando no hay sesión activa -->
+            <section id="ordSinSesion" class="ord-sin-sesion" hidden>
+                <p>Necesitas iniciar sesión para solicitar autorizaciones.</p>
+                <a class="ord-boton" href="../index.html">Ir al inicio de sesión</a>
+            </section>
+
+            <!-- Figura 7: selección de especialidad y medicamento -->
+            <section id="ordVistaEspecialidades">
+                <h1 class="ord-titulo">Medicamentos <span>para autorizar</span></h1>
+                <p class="ord-subtitulo">Seleccionar la especialidad</p>
+                <div id="ordEspecialidades" class="ord-rejilla"></div>
+            </section>
+
+            <section id="ordVistaMedicamentos" hidden>
+                <p class="ord-instruccion">Selecciona el medicamento a autorizar</p>
+                <div id="ordMedicamentos" class="ord-lista"></div>
+            </section>
+
+            <!-- Figura 8: vista previa de la fórmula médica (archivo ficticio) -->
+            <section id="ordVistaFormula" hidden>
+                <article id="ordFormula" class="ord-formula"></article>
+                <button type="button" id="ordSolicitar" class="ord-boton">Solicitar Autorización</button>
+            </section>
+
+        </main>
+
+        <footer class="ord-pie"></footer>
+    </div>
+
+    <!-- Figura 9: ventana de información / confirmación de la solicitud -->
+    <div id="ordModal" class="ord-modal" hidden>
+        <div class="ord-ventana" role="dialog" aria-modal="true" aria-labelledby="ordModalTitulo">
+            <div id="ordModalTitulo" class="ord-ventana-titulo">Información</div>
+            <p id="ordModalTexto" class="ord-ventana-texto"></p>
+            <div class="ord-ventana-acciones">
+                <button type="button" id="ordModalAceptar" class="ord-boton-mini">Aceptar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/storage.js"></script>
+    <script src="../js/ordenes.js"></script>
+</body>
+</html>
