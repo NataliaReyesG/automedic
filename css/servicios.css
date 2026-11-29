@@ -1,0 +1,1411 @@
+/* =====================================
+   AUTOMEDIC - ESTILOS DEL MÓDULO DE SERVICIOS
+   Órdenes para medicamentos (clases con prefijo ord-)
+   Diseño adaptativo: celular (base), tableta y escritorio.
+   Los colores son aproximados al prototipo de Figma.
+   ===================================== */
+
+:root {
+    --ord-azul: #4272e8;
+    --ord-azul-oscuro: #2c4aa5;
+    --ord-marino: #233868;
+    --ord-cian: #5cc8ff;
+    --ord-violeta: #4a2dc7;
+    --ord-texto: #1b2540;
+
+    /* Ancho máximo del contenido en pantallas grandes */
+    --ord-ancho: 1080px;
+}
+
+.ord-body {
+    margin: 0;
+    background: #dfe5f3;
+    color: var(--ord-texto);
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.ord-app {
+    display: flex;
+    flex-direction: column;
+    max-width: 430px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background: #ffffff;
+    box-shadow: 0 0 30px rgba(20, 35, 90, 0.18);
+}
+
+.ord-app [hidden],
+.ord-modal[hidden] {
+    display: none !important;
+}
+
+/* Cabecera */
+
+.ord-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 36px 20px 16px;
+    background: var(--ord-azul);
+    color: #ffffff;
+}
+
+.ord-app[data-vista="especialidades"] .ord-cabecera {
+    background: #ffffff;
+    color: #111111;
+}
+
+.ord-volver {
+    margin-left: -8px;
+    padding: 4px 8px;
+    border: none;
+    background: none;
+    color: inherit;
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.ord-marca {
+    font-size: 1.15rem;
+    font-weight: 500;
+}
+
+.ord-logo,
+.ord-volver-texto {
+    display: none;
+}
+
+/* Banda con el nombre de la especialidad */
+
+.ord-banda {
+    padding: 14px 16px;
+    background: var(--ord-marino);
+    color: #ffffff;
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+/* Contenido */
+
+.ord-contenido {
+    flex: 1;
+    padding: 24px 24px 32px;
+}
+
+.ord-app[data-vista="especialidades"] .ord-contenido {
+    background: linear-gradient(180deg, var(--ord-azul) 0%, var(--ord-azul-oscuro) 100%);
+    color: #ffffff;
+}
+
+.ord-titulo {
+    margin: 4px 0 28px;
+    font-size: 1.2rem;
+    font-weight: 800;
+}
+
+.ord-titulo span {
+    color: var(--ord-cian);
+}
+
+.ord-subtitulo {
+    margin: 0 0 14px;
+    color: var(--ord-cian);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.ord-instruccion {
+    margin: 4px 0 16px;
+    font-size: 0.85rem;
+}
+
+/* Especialidades */
+
+.ord-rejilla {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+.ord-tarjeta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 104px;
+    padding: 12px 8px;
+    border: none;
+    border-radius: 10px;
+    background: #ffffff;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+    color: #222222;
+    font-family: inherit;
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ord-tarjeta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+}
+
+.ord-tarjeta:focus-visible,
+.ord-medicamento:focus-visible,
+.ord-volver:focus-visible,
+.ord-boton:focus-visible,
+.ord-boton-mini:focus-visible {
+    outline: 3px solid #ffd54a;
+    outline-offset: 2px;
+}
+
+/* Icono de la especialidad (SVG dibujado desde ordenes.js) */
+.ord-icono {
+    display: block;
+    width: 42px;
+    height: 42px;
+    color: #2b4a9b;
+}
+
+.ord-icono svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Medicamentos */
+
+.ord-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ord-medicamento {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #e3e7f0;
+    border-radius: 8px;
+    background: #ffffff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    color: #222222;
+    font-family: inherit;
+    font-size: 0.8rem;
+    text-align: center;
+    cursor: pointer;
+}
+
+.ord-medicamento:hover {
+    border-color: var(--ord-azul);
+}
+
+/* Fórmula médica (archivo ficticio) */
+
+.ord-formula {
+    color: #111111;
+    font-size: 0.68rem;
+    line-height: 1.5;
+}
+
+.ord-formula p {
+    margin: 0 0 4px;
+}
+
+.ord-formula-corto {
+    font-size: 0.58rem;
+}
+
+.ord-formula-centro {
+    margin: 10px 0 8px;
+    text-align: center;
+}
+
+.ord-formula-titulo {
+    margin: 10px 0 12px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-align: center;
+}
+
+.ord-formula-fila {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.ord-codigo {
+    display: inline-block;
+    width: 72px;
+    height: 12px;
+    vertical-align: middle;
+    background: repeating-linear-gradient(
+        90deg,
+        #111111 0 2px,
+        #ffffff 2px 3px,
+        #111111 3px 4px,
+        #ffffff 4px 6px,
+        #111111 6px 7px,
+        #ffffff 7px 9px
+    );
+}
+
+.ord-formula-tabla {
+    width: 100%;
+    margin-top: 12px;
+    border-collapse: collapse;
+}
+
+.ord-formula-tabla th,
+.ord-formula-tabla td {
+    padding: 6px 4px;
+    text-align: left;
+    vertical-align: top;
+}
+
+.ord-formula-tabla thead th {
+    border-bottom: 1px solid #111111;
+}
+
+.ord-formula-tabla tbody td {
+    border-bottom: 1px solid #111111;
+}
+
+.ord-firma {
+    width: 150px;
+    margin-top: 40px;
+    padding-top: 4px;
+    border-top: 1px solid #111111;
+    font-size: 0.6rem;
+}
+
+/* Cargue de la orden (figura 8) */
+
+.ord-cargue {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ord-etiqueta-archivo {
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.ord-archivo-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    border: 1px dashed #9fb0d8;
+    border-radius: 8px;
+    background: #f6f8fe;
+    color: #222222;
+    font-family: inherit;
+    font-size: 0.78rem;
+}
+
+.ord-archivo-input::file-selector-button {
+    margin-right: 12px;
+    padding: 7px 14px;
+    border: none;
+    border-radius: 6px;
+    background: var(--ord-violeta);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.75rem;
+    cursor: pointer;
+}
+
+.ord-archivo-input:focus-visible,
+.ord-enlace:focus-visible {
+    outline: 3px solid #1d4ed8;
+    outline-offset: 2px;
+}
+
+.ord-separador {
+    margin: 0;
+    color: #5b6475;
+    font-size: 0.75rem;
+    text-align: center;
+}
+
+.ord-enlace {
+    align-self: center;
+    padding: 8px 16px;
+    border: 1px solid var(--ord-violeta);
+    border-radius: 8px;
+    background: #ffffff;
+    color: var(--ord-violeta);
+    font-family: inherit;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.ord-enlace:hover {
+    background: #f1edff;
+}
+
+.ord-aviso-error {
+    margin: 14px 0 0;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #fde8e8;
+    color: #912018;
+    font-size: 0.78rem;
+}
+
+.ord-archivo-previa {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 16px;
+    padding: 12px;
+    border: 1px dashed #b9c3d8;
+    border-radius: 10px;
+    background: #f8fafd;
+    font-size: 0.8rem;
+    word-break: break-word;
+}
+
+.ord-archivo-detalle {
+    margin: 2px 0 0;
+    color: #5b6475;
+    font-size: 0.72rem;
+}
+
+.ord-imagen {
+    width: 88px;
+    height: 88px;
+    flex: none;
+    object-fit: cover;
+    border: 1px solid #dde3ee;
+    border-radius: 8px;
+}
+
+.ord-icono-pdf {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 80px;
+    border-radius: 8px;
+    background: #fde8e8;
+    color: #b42318;
+    font-weight: 700;
+}
+
+.ord-etiqueta-ejemplo {
+    margin: 18px 0 8px;
+    color: #5b6475;
+    font-size: 0.72rem;
+    text-align: center;
+}
+
+/* Botones */
+
+.ord-boton {
+    display: block;
+    margin: 32px auto 0;
+    padding: 10px 30px;
+    border: none;
+    border-radius: 8px;
+    background: var(--ord-violeta);
+    box-shadow: 0 3px 6px rgba(40, 20, 120, 0.4);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.8rem;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.ord-boton:hover,
+.ord-boton-mini:hover {
+    background: #3a21a3;
+}
+
+.ord-boton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Sin sesión */
+
+.ord-sin-sesion {
+    padding: 24px 0;
+    text-align: center;
+}
+
+.ord-sin-sesion p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+/* Ventana de información */
+
+.ord-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.ord-ventana {
+    width: min(340px, 100%);
+    border-radius: 4px;
+    background: #ffffff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+}
+
+.ord-ventana-titulo {
+    padding: 6px 12px;
+    background: #e9e9ec;
+    font-size: 0.72rem;
+}
+
+.ord-ventana-texto {
+    margin: 0;
+    padding: 14px 14px 8px;
+    font-size: 0.76rem;
+    line-height: 1.5;
+    white-space: pre-line;
+}
+
+.ord-ventana-acciones {
+    padding: 4px 14px 12px;
+    text-align: right;
+}
+
+.ord-boton-mini {
+    padding: 5px 14px;
+    border: none;
+    border-radius: 4px;
+    background: var(--ord-violeta);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.72rem;
+    cursor: pointer;
+}
+
+/* Pie */
+
+.ord-pie {
+    height: 56px;
+    background: linear-gradient(180deg, #2f4fa8 0%, #28458f 100%);
+}
+
+/* =====================================
+   TABLETA Y ESCRITORIO (desde 768 px)
+   Estilo igual al del resto del sitio: encabezado azul con logo,
+   fondo gris claro y tarjetas blancas. El contenido se centra.
+   ===================================== */
+
+@media (min-width: 768px) {
+    :root {
+        --ord-ancho: 1280px;
+        --ord-azul-sitio: #416bdc;
+        --ord-azul-icono: #3f66d8;
+        --ord-fondo: #f4f6fb;
+        --ord-borde: #e6eaf3;
+        --ord-titulo: #1d2230;
+    }
+
+    .ord-body {
+        background: var(--ord-fondo);
+    }
+
+    .ord-app {
+        max-width: none;
+        background: var(--ord-fondo);
+        box-shadow: none;
+    }
+
+    /* Cabecera, banda y contenido comparten el mismo ancho central */
+    .ord-cabecera,
+    .ord-banda,
+    .ord-contenido {
+        padding-left: max(32px, calc((100% - var(--ord-ancho)) / 2));
+        padding-right: max(32px, calc((100% - var(--ord-ancho)) / 2));
+    }
+
+    /* Cabecera azul con logo a la izquierda y botón a la derecha */
+    .ord-cabecera,
+    .ord-app[data-vista="especialidades"] .ord-cabecera {
+        padding-top: 22px;
+        padding-bottom: 22px;
+        background: var(--ord-azul-sitio);
+        color: #ffffff;
+    }
+
+    .ord-marca {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        order: 1;
+        font-size: 1.75rem;
+        font-weight: 700;
+    }
+
+    .ord-logo {
+        display: block;
+        width: 38px;
+        height: 38px;
+    }
+
+    .ord-volver {
+        order: 2;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0;
+        padding: 10px 20px;
+        border: 1px solid rgba(255, 255, 255, 0.85);
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 1.05rem;
+        line-height: 1.2;
+    }
+
+    .ord-volver:hover {
+        background: rgba(255, 255, 255, 0.14);
+    }
+
+    .ord-volver-texto {
+        display: inline;
+    }
+
+    /* Banda con el nombre de la especialidad */
+    .ord-banda {
+        padding-top: 18px;
+        padding-bottom: 18px;
+        font-size: 1.3rem;
+    }
+
+    /* Contenido sobre fondo claro (también en la vista de especialidades) */
+    .ord-contenido,
+    .ord-app[data-vista="especialidades"] .ord-contenido {
+        padding-top: 56px;
+        padding-bottom: 72px;
+        background: transparent;
+        color: var(--ord-titulo);
+    }
+
+    .ord-titulo {
+        margin: 0 0 12px;
+        font-size: 2.1rem;
+        text-align: center;
+    }
+
+    .ord-titulo span {
+        color: var(--ord-azul-icono);
+    }
+
+    .ord-subtitulo {
+        margin: 0 0 40px;
+        color: #5b6475;
+        font-size: 1.1rem;
+        font-weight: 500;
+        text-align: center;
+    }
+
+    .ord-instruccion {
+        margin: 0 0 24px;
+        font-size: 1.1rem;
+        text-align: center;
+    }
+
+    /* Especialidades: 3 columnas */
+    .ord-rejilla {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+        max-width: 960px;
+    }
+
+    .ord-tarjeta {
+        gap: 18px;
+        min-height: 200px;
+        padding: 28px 16px;
+        border: 1px solid var(--ord-borde);
+        border-radius: 20px;
+        box-shadow: 0 2px 10px rgba(20, 35, 90, 0.06);
+        color: var(--ord-titulo);
+        font-size: 1.15rem;
+        font-weight: 600;
+    }
+
+    .ord-tarjeta:hover {
+        border-color: #b9c9f5;
+        box-shadow: 0 8px 22px rgba(20, 35, 90, 0.12);
+    }
+
+    .ord-tarjeta:focus-visible,
+    .ord-medicamento:focus-visible,
+    .ord-volver:focus-visible,
+    .ord-boton:focus-visible,
+    .ord-boton-mini:focus-visible {
+        outline-color: #1d4ed8;
+    }
+
+    .ord-volver:focus-visible {
+        outline-color: #ffffff;
+    }
+
+    /* Icono de la especialidad */
+    .ord-icono {
+        width: 72px;
+        height: 72px;
+    }
+
+    /* Medicamentos */
+    .ord-lista {
+        max-width: 640px;
+        margin: 0 auto;
+    }
+
+    .ord-medicamento {
+        padding: 18px 20px;
+        border: 1px solid var(--ord-borde);
+        border-radius: 14px;
+        box-shadow: 0 2px 10px rgba(20, 35, 90, 0.06);
+        color: var(--ord-titulo);
+        font-size: 1.1rem;
+        font-weight: 600;
+    }
+
+    .ord-medicamento:hover {
+        border-color: var(--ord-azul-icono);
+    }
+
+    /* Fórmula como una hoja centrada */
+    .ord-formula {
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 36px 48px 44px;
+        border: 1px solid var(--ord-borde);
+        border-radius: 16px;
+        background: #ffffff;
+        box-shadow: 0 4px 18px rgba(20, 35, 90, 0.08);
+        font-size: 0.95rem;
+    }
+
+    .ord-formula-corto {
+        font-size: 0.78rem;
+    }
+
+    .ord-formula-titulo {
+        font-size: 1rem;
+    }
+
+    .ord-formula-tabla th,
+    .ord-formula-tabla td {
+        padding: 9px 6px;
+    }
+
+    .ord-firma {
+        width: 220px;
+        font-size: 0.8rem;
+    }
+
+    .ord-boton {
+        padding: 14px 44px;
+        font-size: 1.05rem;
+    }
+
+    /* Ventana de información */
+    .ord-ventana {
+        width: min(460px, 100%);
+        border-radius: 10px;
+    }
+
+    .ord-ventana-titulo {
+        padding: 10px 18px;
+        font-size: 0.9rem;
+    }
+
+    .ord-ventana-texto {
+        padding: 20px 20px 10px;
+        font-size: 1rem;
+    }
+
+    .ord-ventana-acciones {
+        padding: 6px 20px 18px;
+    }
+
+    .ord-boton-mini {
+        padding: 8px 22px;
+        font-size: 0.9rem;
+    }
+
+    /* Especialidades: fondo azul degradado, título a la izquierda y tarjetas anchas */
+    .ord-app[data-vista="especialidades"] .ord-contenido {
+        background: linear-gradient(180deg, #416bdc 0%, #2d4a9d 100%);
+        color: #ffffff;
+    }
+
+    .ord-app[data-vista="especialidades"] .ord-titulo {
+        margin-bottom: 10px;
+        color: #ffffff;
+        text-align: left;
+    }
+
+    .ord-app[data-vista="especialidades"] .ord-titulo span {
+        color: #ffffff;
+    }
+
+    .ord-app[data-vista="especialidades"] .ord-subtitulo {
+        margin-bottom: 36px;
+        color: rgba(255, 255, 255, 0.92);
+        text-align: left;
+    }
+
+    .ord-app[data-vista="especialidades"] .ord-rejilla {
+        gap: 36px;
+        max-width: none;
+    }
+
+    .ord-app[data-vista="especialidades"] .ord-tarjeta {
+        gap: 22px;
+        min-height: 240px;
+        border: none;
+        box-shadow: none;
+    }
+
+    .ord-app[data-vista="especialidades"] .ord-tarjeta:hover {
+        box-shadow: 0 8px 22px rgba(10, 20, 70, 0.3);
+    }
+
+    /* Cargue de la orden */
+    .ord-cargue,
+    .ord-aviso-error,
+    .ord-archivo-previa {
+        max-width: 640px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .ord-cargue {
+        gap: 14px;
+    }
+
+    .ord-etiqueta-archivo {
+        font-size: 1rem;
+    }
+
+    .ord-archivo-input {
+        padding: 14px;
+        border-color: #9fb0d8;
+        border-radius: 12px;
+        background: #ffffff;
+        font-size: 0.95rem;
+    }
+
+    .ord-archivo-input::file-selector-button {
+        padding: 9px 18px;
+        font-size: 0.9rem;
+    }
+
+    .ord-separador {
+        font-size: 0.9rem;
+    }
+
+    .ord-enlace {
+        padding: 10px 22px;
+        font-size: 0.95rem;
+    }
+
+    .ord-aviso-error {
+        font-size: 0.95rem;
+    }
+
+    .ord-archivo-previa {
+        padding: 18px;
+        border-radius: 14px;
+        background: #ffffff;
+        font-size: 0.95rem;
+    }
+
+    .ord-archivo-detalle {
+        font-size: 0.85rem;
+    }
+
+    .ord-imagen {
+        width: 120px;
+        height: 120px;
+    }
+
+    .ord-icono-pdf {
+        width: 84px;
+        height: 104px;
+        font-size: 1.1rem;
+    }
+
+    .ord-etiqueta-ejemplo {
+        margin: 24px 0 12px;
+        font-size: 0.9rem;
+    }
+
+    .ord-pie {
+        display: none;
+    }
+}
+
+/* Escritorio grande: tarjetas un poco más amplias */
+@media (min-width: 1100px) {
+    .ord-rejilla {
+        gap: 32px;
+        max-width: 1040px;
+    }
+
+    .ord-tarjeta {
+        min-height: 220px;
+    }
+}
+
+/* Respeta a quien prefiere menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+    .ord-tarjeta {
+        transition: none;
+    }
+
+    .ord-tarjeta:hover {
+        transform: none;
+    }
+}
+
+/* =====================================
+   AUTOMEDIC - PANTALLAS 10 A 15
+   Programación de entregas (fig. 10, 11 y 12),
+   autorizaciones rechazadas (fig. 13) y PQR (fig. 14 y 15).
+   Reutiliza la cabecera, banda, tarjetas, botones y ventana
+   de información de las figuras 7 a 9 (clases ord-).
+   ===================================== */
+
+/* Panel de contenido (en celular va sin marco; en escritorio es una tarjeta blanca) */
+
+.ord-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.ord-panel-titulo {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 800;
+}
+
+.ord-panel-texto {
+    margin: 0;
+    color: #5b6475;
+    font-size: 0.8rem;
+    line-height: 1.5;
+}
+
+/* Medicamentos aprobados con casilla (fig. 10) */
+
+.ord-seleccion {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ord-opcion {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid #e3e7f0;
+    border-radius: 8px;
+    background: #ffffff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    color: #222222;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.ord-opcion:hover,
+.ord-opcion:has(input:checked) {
+    border-color: var(--ord-azul);
+}
+
+.ord-opcion:has(input:checked) {
+    background: #f1f5ff;
+}
+
+.ord-opcion input {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    accent-color: var(--ord-violeta);
+    cursor: pointer;
+}
+
+.ord-opcion:has(input:focus-visible) {
+    outline: 3px solid #ffd54a;
+    outline-offset: 2px;
+}
+
+.ord-opcion-nombre {
+    display: block;
+    font-weight: 700;
+}
+
+.ord-opcion-detalle {
+    display: block;
+    margin-top: 2px;
+    color: #5b6475;
+    font-size: 0.72rem;
+    line-height: 1.4;
+}
+
+/* Etiqueta de cantidad dentro de una tarjeta de especialidad */
+
+.ord-tarjeta-nota {
+    color: #5b6475;
+    font-size: 0.65rem;
+}
+
+/* Formularios (fig. 11 y 14) */
+
+.ord-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.ord-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.ord-etiqueta {
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.ord-opcional {
+    color: #5b6475;
+    font-weight: 400;
+}
+
+.ord-entrada {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #c9d2e6;
+    border-radius: 8px;
+    background: #ffffff;
+    color: var(--ord-texto);
+    font-family: inherit;
+    font-size: 0.85rem;
+    box-sizing: border-box;
+}
+
+textarea.ord-entrada {
+    min-height: 130px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.ord-entrada:focus-visible {
+    outline: 3px solid #1d4ed8;
+    outline-offset: 1px;
+    border-color: var(--ord-azul);
+}
+
+.ord-entrada[aria-invalid="true"] {
+    border-color: #b42318;
+    background: #fff7f6;
+}
+
+.ord-ayuda {
+    margin: 0;
+    color: #5b6475;
+    font-size: 0.72rem;
+}
+
+.ord-error-campo {
+    margin: 0;
+    color: #912018;
+    font-size: 0.75rem;
+}
+
+.ord-contador {
+    align-self: flex-end;
+    color: #5b6475;
+    font-size: 0.7rem;
+}
+
+/* Anexos de la PQR (fig. 14) */
+
+.ord-anexos {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ord-anexo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 12px;
+    border: 1px solid #dde3ee;
+    border-radius: 8px;
+    background: #f8fafd;
+    font-size: 0.78rem;
+    word-break: break-word;
+}
+
+.ord-anexo-quitar {
+    flex: none;
+    padding: 4px 10px;
+    border: 1px solid #b42318;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #b42318;
+    font-family: inherit;
+    font-size: 0.72rem;
+    cursor: pointer;
+}
+
+.ord-anexo-quitar:hover {
+    background: #fde8e8;
+}
+
+.ord-anexo-quitar:focus-visible {
+    outline: 3px solid #1d4ed8;
+    outline-offset: 2px;
+}
+
+/* Resumen de la entrega (fig. 12) */
+
+.ord-resumen {
+    margin: 0;
+    padding: 0;
+    border: 1px solid #e3e7f0;
+    border-radius: 10px;
+    background: #ffffff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+}
+
+.ord-resumen-fila {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 14px;
+    border-bottom: 1px solid #eef1f7;
+    font-size: 0.8rem;
+}
+
+.ord-resumen-fila:last-child {
+    border-bottom: none;
+}
+
+.ord-resumen dt {
+    flex: none;
+    color: #5b6475;
+}
+
+.ord-resumen dd {
+    margin: 0;
+    font-weight: 600;
+    text-align: right;
+    word-break: break-word;
+}
+
+.ord-resumen-total {
+    background: #f1f5ff;
+    color: var(--ord-marino);
+    font-size: 0.9rem;
+}
+
+.ord-resumen-total dt,
+.ord-resumen-total dd {
+    color: var(--ord-marino);
+    font-weight: 800;
+}
+
+.ord-subtitulo-panel {
+    margin: 4px 0 0;
+    color: var(--ord-azul-oscuro);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.ord-nota {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #eef3ff;
+    color: #2c4aa5;
+    font-size: 0.75rem;
+    line-height: 1.5;
+}
+
+/* Autorizaciones rechazadas (fig. 13) */
+
+.ord-rechazos {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ord-rechazo {
+    padding: 14px 16px;
+    border: 1px solid #e3e7f0;
+    border-left: 5px solid #b42318;
+    border-radius: 10px;
+    background: #ffffff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+}
+
+.ord-rechazo-cabecera {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.ord-rechazo-nombre {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 800;
+}
+
+.ord-rechazo-meta {
+    margin: 2px 0 0;
+    color: #5b6475;
+    font-size: 0.72rem;
+}
+
+.ord-etiqueta-estado {
+    flex: none;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #fde8e8;
+    color: #912018;
+    font-size: 0.68rem;
+    font-weight: 700;
+}
+
+.ord-rechazo-motivo {
+    margin: 12px 0 0;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #f8fafd;
+    font-size: 0.78rem;
+    line-height: 1.5;
+}
+
+.ord-rechazo-motivo strong {
+    display: block;
+    margin-bottom: 2px;
+    color: var(--ord-azul-oscuro);
+    font-size: 0.72rem;
+}
+
+.ord-vacio {
+    padding: 24px 12px;
+    border: 1px dashed #b9c3d8;
+    border-radius: 10px;
+    background: #f8fafd;
+    color: #5b6475;
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+/* Acciones al final de un panel */
+
+.ord-acciones {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.ord-acciones .ord-boton {
+    margin: 0;
+    width: 100%;
+}
+
+.ord-boton-secundario {
+    display: block;
+    width: 100%;
+    padding: 10px 30px;
+    border: 1px solid var(--ord-violeta);
+    border-radius: 8px;
+    background: #ffffff;
+    color: var(--ord-violeta);
+    font-family: inherit;
+    font-size: 0.8rem;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.ord-boton-secundario:hover {
+    background: #f1edff;
+}
+
+.ord-boton-secundario:focus-visible {
+    outline: 3px solid #1d4ed8;
+    outline-offset: 2px;
+}
+
+/* Tableta y escritorio */
+
+@media (min-width: 768px) {
+    .ord-panel {
+        gap: 20px;
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 36px 44px 40px;
+        border: 1px solid var(--ord-borde);
+        border-radius: 16px;
+        background: #ffffff;
+        box-shadow: 0 4px 18px rgba(20, 35, 90, 0.08);
+    }
+
+    .ord-panel-titulo {
+        font-size: 1.4rem;
+    }
+
+    .ord-panel-texto {
+        font-size: 0.95rem;
+    }
+
+    .ord-seleccion,
+    .ord-rechazos {
+        gap: 14px;
+    }
+
+    .ord-opcion {
+        padding: 16px 18px;
+        border-radius: 14px;
+        box-shadow: 0 2px 10px rgba(20, 35, 90, 0.06);
+        font-size: 1rem;
+    }
+
+    .ord-opcion input {
+        width: 20px;
+        height: 20px;
+    }
+
+    .ord-opcion-detalle {
+        font-size: 0.85rem;
+    }
+
+    .ord-tarjeta-nota {
+        font-size: 0.85rem;
+        font-weight: 400;
+    }
+
+    .ord-formulario {
+        gap: 20px;
+    }
+
+    .ord-etiqueta {
+        font-size: 0.95rem;
+    }
+
+    .ord-entrada {
+        min-height: 48px;
+        padding: 12px 14px;
+        font-size: 1rem;
+    }
+
+    .ord-ayuda,
+    .ord-error-campo,
+    .ord-contador {
+        font-size: 0.85rem;
+    }
+
+    .ord-anexo {
+        padding: 10px 14px;
+        font-size: 0.92rem;
+    }
+
+    .ord-anexo-quitar {
+        font-size: 0.85rem;
+    }
+
+    .ord-resumen-fila {
+        padding: 14px 18px;
+        font-size: 0.95rem;
+    }
+
+    .ord-resumen-total {
+        font-size: 1.1rem;
+    }
+
+    .ord-subtitulo-panel {
+        font-size: 0.95rem;
+    }
+
+    .ord-nota {
+        font-size: 0.88rem;
+    }
+
+    .ord-rechazo {
+        padding: 18px 22px;
+        border-radius: 14px;
+        box-shadow: 0 2px 10px rgba(20, 35, 90, 0.06);
+    }
+
+    .ord-rechazo-nombre {
+        font-size: 1.1rem;
+    }
+
+    .ord-rechazo-meta,
+    .ord-etiqueta-estado {
+        font-size: 0.85rem;
+    }
+
+    .ord-rechazo-motivo {
+        font-size: 0.95rem;
+    }
+
+    .ord-rechazo-motivo strong {
+        font-size: 0.85rem;
+    }
+
+    .ord-vacio {
+        font-size: 1rem;
+    }
+
+    .ord-acciones {
+        flex-direction: row-reverse;
+        justify-content: center;
+    }
+
+    .ord-acciones .ord-boton,
+    .ord-boton-secundario {
+        width: auto;
+        min-width: 200px;
+        padding: 14px 32px;
+        font-size: 1.05rem;
+    }
+}
