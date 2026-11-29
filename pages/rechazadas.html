@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autorizaciones rechazadas | AutoMedic</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/servicios.css">
+</head>
+<body class="ord-body">
+
+    <div id="ordApp" class="ord-app" data-vista="rechazadas">
+
+        <header class="ord-cabecera">
+            <button type="button" id="ordVolver" class="ord-volver" aria-label="Volver">
+                <span aria-hidden="true">&larr;</span>
+                <span class="ord-volver-texto">Volver</span>
+            </button>
+            <span class="ord-marca">
+                <svg class="ord-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+                    <path d="M16 28C6 20.5 3 15 3 10.5A6.5 6.5 0 0 1 16 8.2a6.5 6.5 0 0 1 13 2.3C29 15 26 20.5 16 28z" fill="#ffffff"/>
+                    <polyline points="7,15 12,15 14,11 18,19 20,15 25,15" fill="none" stroke="#416bdc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                AutoMedic
+            </span>
+        </header>
+
+        <div id="ordBanda" class="ord-banda" hidden></div>
+
+        <main class="ord-contenido">
+
+            <section id="ordSinSesion" class="ord-sin-sesion" hidden>
+                <p>Necesitas iniciar sesión para usar este servicio.</p>
+                <a class="ord-boton" href="../index.html">Ir al inicio de sesión</a>
+            </section>
+
+            <!-- Figura 13: consulta de los motivos de rechazo -->
+            <section id="rechVista">
+                <h1 class="ord-titulo">Autorizaciones <span>rechazadas</span></h1>
+                <p class="ord-subtitulo">Consulta el motivo por el que no se aprobaron tus solicitudes</p>
+
+                <div class="ord-panel">
+                    <ul id="rechLista" class="ord-rechazos"></ul>
+                    <p id="rechVacio" class="ord-vacio" hidden>No tienes autorizaciones rechazadas.</p>
+                    <div class="ord-acciones">
+                        <a class="ord-boton" href="ordenes.html">Registrar nueva orden</a>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="ord-pie"></footer>
+    </div>
+
+    <!-- Ventana de información / confirmación -->
+    <div id="ordModal" class="ord-modal" hidden>
+        <div class="ord-ventana" role="dialog" aria-modal="true" aria-labelledby="ordModalTitulo">
+            <div id="ordModalTitulo" class="ord-ventana-titulo">Información</div>
+            <p id="ordModalTexto" class="ord-ventana-texto"></p>
+            <div class="ord-ventana-acciones">
+                <button type="button" id="ordModalAceptar" class="ord-boton-mini">Aceptar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/storage.js"></script>
+    <script src="../js/rechazadas.js"></script>
+</body>
+</html>

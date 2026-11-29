@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Órdenes para medicamentos | AutoMedic</title>
+    <title>Registro de órdenes médicas | AutoMedic</title>
 
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="stylesheet" href="../css/servicios.css">
@@ -13,8 +13,17 @@
     <div id="ordApp" class="ord-app" data-vista="especialidades">
 
         <header class="ord-cabecera">
-            <button type="button" id="ordVolver" class="ord-volver" aria-label="Volver">&larr;</button>
-            <span class="ord-marca">AutoMedic</span>
+            <button type="button" id="ordVolver" class="ord-volver" aria-label="Volver">
+                <span aria-hidden="true">&larr;</span>
+                <span class="ord-volver-texto">Volver</span>
+            </button>
+            <span class="ord-marca">
+                <svg class="ord-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+                    <path d="M16 28C6 20.5 3 15 3 10.5A6.5 6.5 0 0 1 16 8.2a6.5 6.5 0 0 1 13 2.3C29 15 26 20.5 16 28z" fill="#ffffff"/>
+                    <polyline points="7,15 12,15 14,11 18,19 20,15 25,15" fill="none" stroke="#416bdc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                AutoMedic
+            </span>
         </header>
 
         <!-- Banda con el nombre de la especialidad (vistas 2 y 3) -->
@@ -30,8 +39,8 @@
 
             <!-- Figura 7: selección de especialidad y medicamento -->
             <section id="ordVistaEspecialidades">
-                <h1 class="ord-titulo">Medicamentos <span>para autorizar</span></h1>
-                <p class="ord-subtitulo">Seleccionar la especialidad</p>
+                <h1 class="ord-titulo">Registro de <span>órdenes médicas</span></h1>
+                <p class="ord-subtitulo">Registra tus fórmulas médicas</p>
                 <div id="ordEspecialidades" class="ord-rejilla"></div>
             </section>
 
@@ -40,10 +49,32 @@
                 <div id="ordMedicamentos" class="ord-lista"></div>
             </section>
 
-            <!-- Figura 8: vista previa de la fórmula médica (archivo ficticio) -->
-            <section id="ordVistaFormula" hidden>
-                <article id="ordFormula" class="ord-formula"></article>
-                <button type="button" id="ordSolicitar" class="ord-boton">Solicitar Autorización</button>
+            <!-- Figura 8: cargue de la orden médica y vista previa del archivo -->
+            <section id="ordVistaCargue" hidden>
+                <p class="ord-instruccion">
+                    Carga la orden médica de <strong id="ordMedicamentoElegido"></strong>
+                </p>
+
+                <div class="ord-cargue">
+                    <label class="ord-etiqueta-archivo" for="ordArchivo">
+                        Archivo de la orden (PDF, JPG o PNG, máximo 5 MB)
+                    </label>
+                    <input id="ordArchivo" class="ord-archivo-input" type="file" accept=".pdf,.jpg,.jpeg,.png">
+
+                    <p class="ord-separador">o</p>
+                    <button type="button" id="ordEjemplo" class="ord-enlace">Usar orden de ejemplo</button>
+                </div>
+
+                <p id="ordCargueError" class="ord-aviso-error" role="alert" hidden></p>
+
+                <!-- Vista previa de un archivo cargado -->
+                <div id="ordArchivoPrevia" class="ord-archivo-previa" hidden></div>
+
+                <!-- Vista previa de la orden de ejemplo (archivo ficticio) -->
+                <p id="ordEtiquetaEjemplo" class="ord-etiqueta-ejemplo" hidden>Vista previa de la orden de ejemplo (archivo ficticio)</p>
+                <article id="ordFormula" class="ord-formula" hidden></article>
+
+                <button type="button" id="ordSolicitar" class="ord-boton" disabled>Solicitar Autorización</button>
             </section>
 
         </main>

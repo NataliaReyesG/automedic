@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmación de entrega | AutoMedic</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/servicios.css">
+</head>
+<body class="ord-body">
+
+    <div id="ordApp" class="ord-app" data-vista="confirmacion">
+
+        <header class="ord-cabecera">
+            <button type="button" id="ordVolver" class="ord-volver" aria-label="Volver">
+                <span aria-hidden="true">&larr;</span>
+                <span class="ord-volver-texto">Volver</span>
+            </button>
+            <span class="ord-marca">
+                <svg class="ord-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+                    <path d="M16 28C6 20.5 3 15 3 10.5A6.5 6.5 0 0 1 16 8.2a6.5 6.5 0 0 1 13 2.3C29 15 26 20.5 16 28z" fill="#ffffff"/>
+                    <polyline points="7,15 12,15 14,11 18,19 20,15 25,15" fill="none" stroke="#416bdc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                AutoMedic
+            </span>
+        </header>
+
+        <div id="ordBanda" class="ord-banda" hidden></div>
+
+        <main class="ord-contenido">
+
+            <section id="ordSinSesion" class="ord-sin-sesion" hidden>
+                <p>Necesitas iniciar sesión para usar este servicio.</p>
+                <a class="ord-boton" href="../index.html">Ir al inicio de sesión</a>
+            </section>
+
+            <!-- Figura 12: confirmación de la entrega con cálculo simulado del envío -->
+            <section id="cenVista">
+                <div class="ord-panel">
+                    <h1 class="ord-panel-titulo">Confirmación de entrega</h1>
+                    <p class="ord-panel-texto">Revisa el resumen y el costo de envío calculado para tu entrega.</p>
+
+                    <h2 class="ord-subtitulo-panel">Medicamentos</h2>
+                    <dl id="cenMedicamentos" class="ord-resumen"></dl>
+
+                    <h2 class="ord-subtitulo-panel">Datos de entrega</h2>
+                    <dl id="cenDatos" class="ord-resumen"></dl>
+
+                    <h2 class="ord-subtitulo-panel">Costo de envío</h2>
+                    <dl id="cenCostos" class="ord-resumen"></dl>
+
+                    <p class="ord-nota">El valor del envío es una simulación del prototipo. No se realiza ningún cobro real.</p>
+
+                    <p id="cenError" class="ord-aviso-error" role="alert" hidden></p>
+
+                    <div class="ord-acciones">
+                        <button type="button" id="cenConfirmar" class="ord-boton">Confirmar entrega</button>
+                        <button type="button" id="cenModificar" class="ord-boton-secundario">Modificar datos</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="ord-pie"></footer>
+    </div>
+
+    <!-- Ventana de información / confirmación -->
+    <div id="ordModal" class="ord-modal" hidden>
+        <div class="ord-ventana" role="dialog" aria-modal="true" aria-labelledby="ordModalTitulo">
+            <div id="ordModalTitulo" class="ord-ventana-titulo">Información</div>
+            <p id="ordModalTexto" class="ord-ventana-texto"></p>
+            <div class="ord-ventana-acciones">
+                <button type="button" id="ordModalAceptar" class="ord-boton-mini">Aceptar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/storage.js"></script>
+    <script src="../js/confirmar-entrega.js"></script>
+</body>
+</html>

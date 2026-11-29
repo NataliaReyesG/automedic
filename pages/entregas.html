@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programación de entregas | AutoMedic</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/servicios.css">
+</head>
+<body class="ord-body">
+
+    <div id="ordApp" class="ord-app" data-vista="especialidades">
+
+        <header class="ord-cabecera">
+            <button type="button" id="ordVolver" class="ord-volver" aria-label="Volver">
+                <span aria-hidden="true">&larr;</span>
+                <span class="ord-volver-texto">Volver</span>
+            </button>
+            <span class="ord-marca">
+                <svg class="ord-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+                    <path d="M16 28C6 20.5 3 15 3 10.5A6.5 6.5 0 0 1 16 8.2a6.5 6.5 0 0 1 13 2.3C29 15 26 20.5 16 28z" fill="#ffffff"/>
+                    <polyline points="7,15 12,15 14,11 18,19 20,15 25,15" fill="none" stroke="#416bdc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                AutoMedic
+            </span>
+        </header>
+
+        <div id="ordBanda" class="ord-banda" hidden></div>
+
+        <main class="ord-contenido">
+
+            <section id="ordSinSesion" class="ord-sin-sesion" hidden>
+                <p>Necesitas iniciar sesión para usar este servicio.</p>
+                <a class="ord-boton" href="../index.html">Ir al inicio de sesión</a>
+            </section>
+
+            <!-- Figura 10: selección de especialidad y consulta de medicamentos aprobados -->
+            <section id="entVistaEspecialidades">
+                <h1 class="ord-titulo">Programación de <span>entregas</span></h1>
+                <p class="ord-subtitulo">Selecciona la especialidad de tus medicamentos aprobados</p>
+                <div id="entEspecialidades" class="ord-rejilla"></div>
+            </section>
+
+            <section id="entVistaMedicamentos" hidden>
+                <div class="ord-panel">
+                    <h2 class="ord-panel-titulo">Medicamentos aprobados</h2>
+                    <p class="ord-panel-texto">Selecciona los medicamentos que quieres recibir en esta entrega.</p>
+                    <div id="entMedicamentos" class="ord-seleccion"></div>
+                    <p id="entMedicamentosError" class="ord-aviso-error" role="alert" hidden></p>
+                    <div class="ord-acciones">
+                        <button type="button" id="entContinuar" class="ord-boton" disabled>Continuar</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Figura 11: confirmación de datos (dirección, fecha y destinatario) -->
+            <section id="entVistaDatos" hidden>
+                <form id="entFormulario" class="ord-panel" novalidate>
+                    <h2 class="ord-panel-titulo">Confirma los datos de entrega</h2>
+                    <p class="ord-panel-texto">Revisa la dirección, la fecha y quién recibirá tus medicamentos.</p>
+
+                    <div class="ord-formulario">
+                        <div class="ord-campo">
+                            <label class="ord-etiqueta" for="entDestinatario">Nombre del destinatario</label>
+                            <input id="entDestinatario" class="ord-entrada" type="text" maxlength="80" autocomplete="name" required>
+                            <p class="ord-error-campo" id="entDestinatarioError" hidden></p>
+                        </div>
+
+                        <div class="ord-campo">
+                            <label class="ord-etiqueta" for="entDireccion">Dirección de entrega</label>
+                            <input id="entDireccion" class="ord-entrada" type="text" maxlength="120" autocomplete="street-address" required>
+                            <p class="ord-error-campo" id="entDireccionError" hidden></p>
+                        </div>
+
+                        <div class="ord-campo">
+                            <label class="ord-etiqueta" for="entCiudad">Ciudad</label>
+                            <input id="entCiudad" class="ord-entrada" type="text" maxlength="60" autocomplete="address-level2" required>
+                            <p class="ord-error-campo" id="entCiudadError" hidden></p>
+                        </div>
+
+                        <div class="ord-campo">
+                            <label class="ord-etiqueta" for="entCelular">Celular de contacto</label>
+                            <input id="entCelular" class="ord-entrada" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel" required>
+                            <p class="ord-error-campo" id="entCelularError" hidden></p>
+                        </div>
+
+                        <div class="ord-campo">
+                            <label class="ord-etiqueta" for="entFecha">Fecha de entrega</label>
+                            <input id="entFecha" class="ord-entrada" type="date" required>
+                            <p class="ord-ayuda">Puedes programar desde mañana y hasta 30 días.</p>
+                            <p class="ord-error-campo" id="entFechaError" hidden></p>
+                        </div>
+                    </div>
+
+                    <div class="ord-acciones">
+                        <button type="submit" class="ord-boton">Continuar</button>
+                    </div>
+                </form>
+            </section>
+        </main>
+
+        <footer class="ord-pie"></footer>
+    </div>
+
+    <!-- Ventana de información / confirmación -->
+    <div id="ordModal" class="ord-modal" hidden>
+        <div class="ord-ventana" role="dialog" aria-modal="true" aria-labelledby="ordModalTitulo">
+            <div id="ordModalTitulo" class="ord-ventana-titulo">Información</div>
+            <p id="ordModalTexto" class="ord-ventana-texto"></p>
+            <div class="ord-ventana-acciones">
+                <button type="button" id="ordModalAceptar" class="ord-boton-mini">Aceptar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/storage.js"></script>
+    <script src="../js/entregas.js"></script>
+</body>
+</html>
