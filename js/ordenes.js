@@ -30,13 +30,13 @@
         "C25.7 10.3 29 8 33 8C37.8 8 42 11.5 42 17C42 24 36 31 24 40Z";
 
     const ICONOS = {
-        "Medicina general": '<img src="../img/Medicina general.webp" alt="Medicina general">',
+        "Medicina general": '<img src="../img/Medicina%20general.webp" alt="Medicina general">',
         "Cardiología": '<img src="../img/Cardiologia.jpg" alt="Cardiología">',
         "Oftalmología": '<img src="../img/Oftalmología.webp" alt="Oftalmología">',
         "Planificación": '<img src="../img/Planificacion.webp" alt="Planificación">',
         "Oncología": '<img src="../img/Oncologia.webp" alt="Oncología">',
-        "Optometría": '<img src="../img/Optometri a.webp" alt="Optometría">',
-    }
+        "Optometría": '<img src="../img/Optometria.webp" alt="Optometría">'
+    };
 
     const EPS = {
         nombre: "Salud Total EPS",
@@ -519,6 +519,7 @@
         }
 
         const lista = leerOrdenes();
+        const aprobada = aprobacionAutomatica(formulaActual.nombre);
 
         lista.push({
             id: generarId(lista),
@@ -539,14 +540,18 @@
         guardarDatos(STORAGE_KEYS.ORDENES, lista);
 
         abrirModal(
-            "Se ha solicitado la autorización del medicamento " +
-            formulaActual.nombre.toLowerCase() +
-            ", la cual está pendiente de aprobación por parte del POS de Salud Total. " +
-            "En cuanto se reciba la aprobación, se notificará a través del correo electrónico " +
-            "o al número de celular proporcionado.\n\nGracias, Feliz día.",
+            aprobada
+                ? "La autorización del medicamento " + formulaActual.nombre.toLowerCase() +
+                  " fue aprobada por el POS de Salud Total. Ya puedes programar su entrega.\n\nGracias, Feliz día."
+                : "Se ha solicitado la autorización del medicamento " +
+                  formulaActual.nombre.toLowerCase() +
+                  ", la cual está pendiente de aprobación por parte del POS de Salud Total. " +
+                  "En cuanto se reciba la aprobación, se notificará a través del correo electrónico " +
+                  "o al número de celular proporcionado.\n\nGracias, Feliz día.",
             terminarSolicitud
         );
     }
+
     // Medicamentos que el prototipo aprueba siempre al solicitarlos
     function aprobacionAutomatica(nombre) {
         const limpio = String(nombre || "")
@@ -557,7 +562,7 @@
 
         return limpio === "omeprazol" || limpio === "acetaminofen";
     }
-    
+
     function terminarSolicitud() {
         solicitando = false;
         formulaActual = null;
