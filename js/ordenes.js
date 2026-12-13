@@ -30,29 +30,13 @@
         "C25.7 10.3 29 8 33 8C37.8 8 42 11.5 42 17C42 24 36 31 24 40Z";
 
     const ICONOS = {
-        "Medicina general": dibujo('<path d="' + CORAZON + '"/><polyline points="12,23 19,23 22,17 26,29 29,23 36,23"/>'),
-        "Cardiología": dibujo('<path d="' + CORAZON + '"/>'),
-        "Oftalmología": dibujo(
-            '<path d="M4 24C10 14 17 10 24 10C31 10 38 14 44 24C38 34 31 38 24 38C17 38 10 34 4 24Z"/>' +
-            '<circle cx="24" cy="24" r="7"/>'
-        ),
-        "Planificación": dibujo(
-            '<rect x="7" y="10" width="34" height="31" rx="4"/>' +
-            '<line x1="7" y1="18" x2="41" y2="18"/>' +
-            '<line x1="16" y1="6" x2="16" y2="13"/><line x1="32" y1="6" x2="32" y2="13"/>' +
-            '<path d="M24 36C18 32 16 29 16 26.5C16 24.5 17.5 23.5 19 23.5C21 23.5 23 24.5 24 26.5' +
-            'C25 24.5 27 23.5 29 23.5C30.5 23.5 32 24.5 32 26.5C32 29 30 32 24 36Z" fill="currentColor"/>'
-        ),
-        "Oncología": dibujo(
-            '<path d="M24 8C18 8 15 12 16 17C17 23 27 31 31 41"/>' +
-            '<path d="M24 8C30 8 33 12 32 17C31 23 21 31 17 41"/>'
-        ),
-        "Optometría": dibujo(
-            '<circle cx="14" cy="27" r="7"/><circle cx="34" cy="27" r="7"/>' +
-            '<path d="M21 26C22.5 24 25.5 24 27 26"/>' +
-            '<line x1="7" y1="26" x2="4" y2="22"/><line x1="41" y1="26" x2="44" y2="22"/>'
-        )
-    };
+        "Medicina general": '<img src="../img/Medicina general.webp" alt="Medicina general">',
+        "Cardiología": '<img src="../img/Cardiologia.jpg" alt="Cardiología">',
+        "Oftalmología": '<img src="../img/Oftalmología.webp" alt="Oftalmología">',
+        "Planificación": '<img src="../img/Planificacion.webp" alt="Planificación">',
+        "Oncología": '<img src="../img/Oncologia.webp" alt="Oncología">',
+        "Optometría": '<img src="../img/Optometria.webp" alt="Optometría">',
+    }
 
     const EPS = {
         nombre: "Salud Total EPS",

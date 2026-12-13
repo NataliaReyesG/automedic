@@ -45,9 +45,30 @@
 
             <section id="entVistaMedicamentos" hidden>
                 <div class="ord-panel">
+                    <img class="ord-ilustracion" src="../img/Aprobación de medicamento.avif" alt="Aprobación de medicamentos">
                     <h2 class="ord-panel-titulo">Medicamentos aprobados</h2>
                     <p class="ord-panel-texto">Selecciona los medicamentos que quieres recibir en esta entrega.</p>
                     <div id="entMedicamentos" class="ord-seleccion"></div>
+
+                    <h3 class="ord-subtitulo-panel">Antes de continuar</h3>
+                    <ul class="ord-lista-info">
+                        <li>Solo aparecen medicamentos con autorización aprobada.</li>
+                        <li>Puedes programar desde mañana y hasta 30 días.</li>
+                        <li>Ten a la mano la dirección y el celular de quien recibirá.</li>
+                    </ul>
+
+                    <h3 class="ord-subtitulo-panel">Tarifas de envío</h3>
+                    <table class="ord-tabla">
+                        <caption class="ord-sr">Tarifas de envío de AutoMedic</caption>
+                        <thead>
+                            <tr><th scope="col">Concepto</th><th scope="col">Valor</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Envío en Bogotá</td><td>$6.000 COP</td></tr>
+                            <tr><td>Envío a otra ciudad</td><td>$12.000 COP</td></tr>
+                            <tr><td>Adicional por medicamento</td><td>$1.500 COP</td></tr>
+                        </tbody>
+                    </table>
                     <p id="entMedicamentosError" class="ord-aviso-error" role="alert" hidden></p>
                     <div class="ord-acciones">
                         <button type="button" id="entContinuar" class="ord-boton" disabled>Continuar</button>

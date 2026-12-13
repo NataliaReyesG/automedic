@@ -98,11 +98,22 @@
         const vacio = porId("rechVacio");
         const rechazadas = rechazadasDelUsuario();
 
+        const cuerpo = porId("rechTablaCuerpo");
+
         lista.replaceChildren();
+        cuerpo.replaceChildren();
 
         rechazadas.forEach(function (orden) {
             lista.appendChild(crearTarjeta(orden));
+
+            const fila = crear("tr");
+            fila.appendChild(crear("td", "", orden.medicamento || "Medicamento"));
+            fila.appendChild(crear("td", "", orden.especialidad || "Sin especialidad"));
+            fila.appendChild(crear("td", "", orden.fechaSolicitud || "Sin registrar"));
+            cuerpo.appendChild(fila);
         });
+
+        porId("rechTabla").hidden = rechazadas.length === 0;
 
         lista.hidden = rechazadas.length === 0;
         vacio.hidden = rechazadas.length !== 0;

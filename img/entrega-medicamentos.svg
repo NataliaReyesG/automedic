@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140" role="img" aria-labelledby="t"><title id="t">Caja de medicamentos lista para entrega</title>
+<rect width="240" height="140" rx="16" fill="#eef3ff"/>
+<ellipse cx="120" cy="122" rx="78" ry="7" fill="#d5def5"/>
+<path d="M62 56 120 36l58 20v52l-58 18-58-18z" fill="#4272e8"/>
+<path d="M62 56 120 76l58-20" fill="none" stroke="#2c4aa5" stroke-width="3" stroke-linejoin="round"/>
+<path d="M120 76v50" stroke="#2c4aa5" stroke-width="3"/>
+<rect x="104" y="86" width="32" height="26" rx="5" fill="#fff"/>
+<path d="M120 91v16M112 99h16" stroke="#4272e8" stroke-width="4" stroke-linecap="round"/>
+<g transform="rotate(-30 192 40)"><rect x="176" y="30" width="32" height="14" rx="7" fill="#5cc8ff"/><path d="M192 30h9a7 7 0 0 1 0 14h-9z" fill="#4a2dc7"/></g>
+<circle cx="44" cy="34" r="6" fill="#5cc8ff"/><circle cx="206" cy="96" r="4" fill="#4a2dc7"/>
+</svg>

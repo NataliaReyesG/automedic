@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 
@@ -29,6 +28,31 @@
 
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="stylesheet" href="../css/usuarios.css">
+
+
+    <!-- Estilos de las tarjetas con imagen -->
+
+    <style>
+        .especialidad-card:has(img) {
+            justify-content: flex-start;
+            padding: 0 0 16px;
+            overflow: hidden;
+        }
+
+        .especialidad-card img {
+            display: block;
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            margin-bottom: 14px;
+        }
+
+        @media (min-width: 768px) {
+            .especialidad-card img {
+                height: 150px;
+            }
+        }
+    </style>
 
 </head>
 
@@ -92,7 +116,7 @@
                         class="especialidad-card"
                         data-especialidad="Medicina general">
 
-                    <i class="bi bi-heart-pulse"></i>
+                    <img src="../img/Medicina general.webp" alt="Medicina general">
 
                     <h2>Medicina general</h2>
 
@@ -108,7 +132,7 @@
                         class="especialidad-card"
                         data-especialidad="Cardiología">
 
-                    <i class="bi bi-heart"></i>
+                    <img src="../img/Cardiologia.jpg" alt="Cardiología">
 
                     <h2>Cardiología</h2>
 
@@ -124,7 +148,7 @@
                         class="especialidad-card"
                         data-especialidad="Oftalmología">
 
-                    <i class="bi bi-eye"></i>
+                    <img src="../img/Oftalmología.webp" alt="Oftalmología">
 
                     <h2>Oftalmología</h2>
 
@@ -140,7 +164,7 @@
                         class="especialidad-card"
                         data-especialidad="Planificación">
 
-                    <i class="bi bi-calendar-heart"></i>
+                    <img src="../img/Planificacion.webp" alt="Planificación">
 
                     <h2>Planificación</h2>
 
@@ -156,7 +180,7 @@
                         class="especialidad-card"
                         data-especialidad="Oncología">
 
-                    <i class="bi bi-heart-pulse"></i>
+                    <img src="../img/Oncologia.webp" alt="Oncología">
 
                     <h2>Oncología</h2>
 
@@ -172,7 +196,7 @@
                         class="especialidad-card"
                         data-especialidad="Optometría">
 
-                    <i class="bi bi-eyeglasses"></i>
+                    <img src="../img/Optometria.webp" alt="Optometría">
 
                     <h2>Optometría</h2>
 
