@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" role="img" aria-labelledby="t"><title id="t">Documento aprobado sin rechazos</title>
+<rect width="160" height="120" rx="14" fill="#f8fafd"/>
+<rect x="46" y="14" width="68" height="92" rx="8" fill="#fff" stroke="#b9c3d8" stroke-width="3"/>
+<path d="M58 36h44M58 50h44M58 64h28" stroke="#d5def5" stroke-width="5" stroke-linecap="round"/>
+<circle cx="108" cy="86" r="18" fill="#4272e8"/>
+<path d="m99 86 7 7 13-14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

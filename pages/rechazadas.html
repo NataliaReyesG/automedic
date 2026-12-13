@@ -42,8 +42,22 @@
                 <p class="ord-subtitulo">Consulta el motivo por el que no se aprobaron tus solicitudes</p>
 
                 <div class="ord-panel">
+                    <table id="rechTabla" class="ord-tabla" hidden>
+                        <caption class="ord-sr">Resumen de autorizaciones rechazadas</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Medicamento</th>
+                                <th scope="col">Especialidad</th>
+                                <th scope="col">Fecha</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rechTablaCuerpo"></tbody>
+                    </table>
                     <ul id="rechLista" class="ord-rechazos"></ul>
-                    <p id="rechVacio" class="ord-vacio" hidden>No tienes autorizaciones rechazadas.</p>
+                    <div id="rechVacio" class="ord-vacio" hidden>
+                        <img class="ord-ilustracion ord-ilustracion-chica" src="../img/sin-rechazos.svg" alt="Documento aprobado sin rechazos" width="160" height="120">
+                        <p>No tienes autorizaciones rechazadas.</p>
+                    </div>
                     <div class="ord-acciones">
                         <a class="ord-boton" href="ordenes.html">Registrar nueva orden</a>
                     </div>
