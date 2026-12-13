@@ -35,7 +35,7 @@
         "Oftalmología": '<img src="../img/Oftalmología.webp" alt="Oftalmología">',
         "Planificación": '<img src="../img/Planificacion.webp" alt="Planificación">',
         "Oncología": '<img src="../img/Oncologia.webp" alt="Oncología">',
-        "Optometría": '<img src="../img/Optometria.webp" alt="Optometría">',
+        "Optometría": '<img src="../img/Optometri a.webp" alt="Optometría">',
     }
 
     const EPS = {
@@ -526,7 +526,7 @@
             medicamento: formulaActual.nombre,
             especialidad: especialidadActual,
             fechaSolicitud: fechaActual(),
-            estado: "PENDIENTE",
+            estado: aprobada ? "APROBADA" : "PENDIENTE",
             motivoRechazo: "",
             cantidad: formulaActual.cantidad,
             observaciones: formulaActual.observaciones,
@@ -547,7 +547,17 @@
             terminarSolicitud
         );
     }
+    // Medicamentos que el prototipo aprueba siempre al solicitarlos
+    function aprobacionAutomatica(nombre) {
+        const limpio = String(nombre || "")
+            .trim()
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "");
 
+        return limpio === "omeprazol" || limpio === "acetaminofen";
+    }
+    
     function terminarSolicitud() {
         solicitando = false;
         formulaActual = null;
